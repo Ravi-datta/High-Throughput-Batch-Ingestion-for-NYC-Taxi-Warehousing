@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "nyc-taxi-etl"
+version = "0.1.0"
+description = "A complete ETL pipeline for NYC Taxi data with data quality checks and analytics"
+authors = ["Data Engineer <engineer@example.com>"]
+readme = "README.md"
+packages = [{include = "nyc_taxi_etl"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pandas = "^2.1.0"
+pyarrow = "^14.0.0"
+sqlalchemy = "^2.0.0"
+psycopg2-binary = "^2.9.0"
+great-expectations = "^0.18.0"
+typer = {extras = ["all"], version = "^0.9.0"}
+python-dotenv = "^1.0.0"
+pyyaml = "^6.0"
+tqdm = "^4.66.0"
+requests = "^2.31.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+black = "^23.7.0"
+isort = "^5.12.0"
+flake8 = "^6.0.0"
+jupyter = "^1.0.0"
+matplotlib = "^3.7.0"
+seaborn = "^0.12.0"
+
+[tool.poetry.scripts]
+nyc-taxi-etl = "nyc_taxi_etl.cli:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
